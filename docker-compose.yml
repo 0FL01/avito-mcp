@@ -1,0 +1,20 @@
+services:
+  avito-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+    container_name: avito-mcp
+    stdin_open: true
+    tty: true
+    ports:
+      - "127.0.0.1:8010:8010"  # SSE transport, localhost only
+    volumes:
+      - avito-data:/data        # Persistent session tokens
+    environment:
+      - TZ=Europe/Moscow
+      - CONFIG_PATH=/data/config.json
+    restart: unless-stopped
+
+volumes:
+  avito-data:
+    driver: local

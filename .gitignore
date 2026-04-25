@@ -1,0 +1,7 @@
+avito.apk
+*.apk
+__pycache__/
+*.pyc
+*.pyo
+.env
+.venv/
